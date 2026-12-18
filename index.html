@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13-Week Planner | Dec 15, 2026 – Mar 15, 2027</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0B1324',
+              800: '#131F38',
+              700: '#1E2D4E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth card highlight animation when jumping from header pill */
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+      }
+    }
+
+    .highlight-pulse {
+      animation: pulseRing 1s ease-out;
+    }
+
+    /* Custom checkbox styling for crisp dashboard look */
+    .day-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 1.75px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .day-checkbox:hover {
+      border-color: #64748b;
+    }
+
+    .day-checkbox:checked::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    .theme-blue .day-checkbox:checked {
+      background-color: #2563eb;
+      border-color: #2563eb;
+    }
+    .theme-teal .day-checkbox:checked {
+      background-color: #0d9488;
+      border-color: #0d9488;
+    }
+    .theme-amber .day-checkbox:checked {
+      background-color: #d97706;
+      border-color: #d97706;
+    }
+    .theme-slate .day-checkbox:checked {
+      background-color: #0f172a;
+      border-color: #0f172a;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .planner-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .week-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .header-banner {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border-radius: 12px !important;
+        padding: 16px !important;
+        margin-bottom: 12px !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:py-6 sm:px-6 lg:px-8">
+  <div class="print-container max-w-[1440px] mx-auto space-y-6">
+
+    <!-- Dark Navy / Slate Header Banner -->
+    <header class="header-banner bg-gradient-to-br from-navy-900 via-navy-800 to-[#0f1c33] text-white rounded-3xl p-5 sm:p-8 shadow-xl border border-slate-700/60">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-3">
+          <!-- Pill Badges -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wider uppercase">
+            <span class="px-3 py-1 rounded-full bg-blue-600 text-white shadow-sm">
+              13-WEEK OVERVIEW
+            </span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 text-slate-200 border border-slate-600/70">
+              DEC 15, 2026 – MAR 15, 2027
+            </span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 text-slate-200 border border-slate-600/70">
+              91 DAYS • START: TUE, DEC 15, 2026
+            </span>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+              13-WEEK PLANNER
+            </h1>
+            <p class="mt-1 text-sm sm:text-base font-medium tracking-[0.14em] text-slate-300 uppercase">
+              DECEMBER 15, 2026 – MARCH 15, 2027
+            </p>
+          </div>
+        </div>
+
+        <!-- Utility Buttons (Print & Reset) -->
+        <div class="no-print flex flex-wrap items-center gap-2.5 self-start">
+          <button
+            id="printBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-100 border border-slate-600/80 text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+            </svg>
+            Print
+          </button>
+          <button
+            id="resetBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/70 hover:bg-rose-900/60 hover:border-rose-500/60 hover:text-rose-100 active:scale-95 text-slate-300 border border-slate-600/60 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Counter & Bar -->
+      <div class="mt-6 pt-5 border-t border-slate-700/70 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="font-semibold text-slate-200">Overall Progress</span>
+            <span id="weekProgressText" class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600/70 text-slate-200 font-medium text-xs">
+              0 / 13 Weeks
+            </span>
+            <span id="dayProgressText" class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600/70 text-slate-300 font-medium text-xs">
+              0 / 91 Days
+            </span>
+          </div>
+          <span id="overallPercentage" class="font-bold text-white text-sm sm:text-base">0%</span>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-slate-700/60">
+          <div
+            id="overallProgressBar"
+            class="h-full bg-gradient-to-r from-blue-500 via-teal-400 to-amber-400 rounded-full transition-all duration-300 ease-out"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <!-- Interactive W01–W13 Strip Grouped by Month -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 pt-2">
+          <!-- Month 1 Strip (W01-W04) -->
+          <div class="md:col-span-4 bg-blue-950/40 border border-blue-500/40 rounded-2xl p-2">
+            <div class="flex items-center justify-between px-1.5 mb-1.5">
+              <span class="text-[10px] font-bold tracking-wider uppercase text-blue-300">Month 1</span>
+              <span class="text-[10px] font-medium text-blue-200/80">Dec 15 – Jan 14</span>
+            </div>
+            <div id="strip-m1" class="grid grid-cols-4 gap-1.5"></div>
+          </div>
+
+          <!-- Month 2 Strip (W05-W08) -->
+          <div class="md:col-span-4 bg-teal-950/40 border border-teal-500/40 rounded-2xl p-2">
+            <div class="flex items-center justify-between px-1.5 mb-1.5">
+              <span class="text-[10px] font-bold tracking-wider uppercase text-teal-300">Month 2</span>
+              <span class="text-[10px] font-medium text-teal-200/80">Jan 15 – Feb 14</span>
+            </div>
+            <div id="strip-m2" class="grid grid-cols-4 gap-1.5"></div>
+          </div>
+
+          <!-- Month 3 Strip (W09-W13) -->
+          <div class="md:col-span-4 bg-amber-950/35 border border-amber-500/40 rounded-2xl p-2">
+            <div class="flex items-center justify-between px-1.5 mb-1.5">
+              <span class="text-[10px] font-bold tracking-wider uppercase text-amber-300">Month 3</span>
+              <span class="text-[10px] font-medium text-amber-200/80">Feb 15 – Mar 15</span>
+            </div>
+            <div id="strip-m3" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Responsive Planner Grid -->
+    <main class="planner-grid grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+      <!-- Column 1: Month 1 -->
+      <section class="theme-blue bg-blue-50/70 border border-blue-200/80 rounded-3xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="text-center pb-2 border-b border-blue-200/70">
+          <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+            MONTH 1 • DEC 15 – JAN 14
+          </h2>
+          <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-300/80">
+            Weeks 01–04 • December 2026 – January 2027
+          </span>
+        </div>
+        <div id="col-m1" class="space-y-4"></div>
+      </section>
+
+      <!-- Column 2: Month 2 -->
+      <section class="theme-teal bg-teal-50/70 border border-teal-200/80 rounded-3xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="text-center pb-2 border-b border-teal-200/70">
+          <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+            MONTH 2 • JAN 15 – FEB 14
+          </h2>
+          <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 border border-teal-300/80">
+            Weeks 05–08 • January 2027 – February 2027
+          </span>
+        </div>
+        <div id="col-m2" class="space-y-4"></div>
+      </section>
+
+      <!-- Column 3: Month 3 -->
+      <section class="theme-amber bg-amber-50/70 border border-amber-200/80 rounded-3xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="text-center pb-2 border-b border-amber-200/70">
+          <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+            MONTH 3 • FEB 15 – MAR 15
+          </h2>
+          <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300/80">
+            Weeks 09–13 • February 2027 – March 2027
+          </span>
+        </div>
+        <div id="col-m3" class="space-y-4"></div>
+      </section>
+    </main>
+
+    <!-- Footer Section: Key Goals & Mini Calendars -->
+    <footer class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- Key Goals, Priorities & Review -->
+        <div class="theme-slate xl:col-span-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold tracking-wide uppercase text-slate-900">
+              KEY GOALS, PRIORITIES &amp; REVIEW
+            </h3>
+            <span id="goalsCounter" class="text-xs font-semibold text-slate-500">0 / 6</span>
+          </div>
+          <div id="goalsList" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2.5"></div>
+        </div>
+
+        <!-- 4 Mini Calendars -->
+        <div class="xl:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-xs font-bold tracking-wider uppercase text-slate-500">
+              Reference Calendar • Dec 15, 2026 – Mar 15, 2027
+            </h3>
+            <div class="flex items-center gap-3 text-[11px] font-medium text-slate-500">
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-sm bg-blue-100 border border-blue-300"></span>
+                Planner Range
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                Today (Dec 18)
+              </span>
+            </div>
+          </div>
+          <div id="miniCalendars" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No alert/confirm) -->
+  <div
+    id="resetModal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="resetModalTitle" class="text-lg font-bold text-slate-900">Reset all planner data?</h3>
+          <p class="text-sm text-slate-600">This will clear all checked weeks, daily checkboxes, weekly priorities, and goals.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer shadow-sm"
+        >
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="no-print fixed bottom-5 right-5 z-40 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"
+  >
+    Saved locally
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'planner_13week_dec2026_mar2027_v1';
+      const TODAY_ISO = '2026-12-18'; // Current date: Friday, December 18, 2026
+
+      // Build exact 13 weeks starting Tuesday, December 15, 2026 (91 days total)
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const monthNamesShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toISO(date) {
+        return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+      }
+
+      function generateWeeks() {
+        const weeks = [];
+        const start = new Date(2026, 11, 15); // Dec 15, 2026 (Tuesday)
+
+        for (let w = 1; w <= 13; w++) {
+          const days = [];
+          for (let d = 0; d < 7; d++) {
+            const cur = new Date(start);
+            cur.setDate(start.getDate() + (w - 1) * 7 + d);
+            days.push({
+              iso: toISO(cur),
+              dayName: dayNames[cur.getDay()],
+              dayNum: pad2(cur.getDate()),
+              monthShort: monthNamesShort[cur.getMonth()],
+              year: cur.getFullYear(),
+            });
+          }
+
+          const first = days[0];
+          const last = days[6];
+          const rangeLabel =
+            first.year === last.year
+              ? `${first.monthShort} ${first.dayNum} – ${last.monthShort} ${last.dayNum}, ${last.year}`
+              : `${first.monthShort} ${first.dayNum}, ${first.year} – ${last.monthShort} ${last.dayNum}, ${last.year}`;
+
+          let monthGroup = 1;
+          let theme = 'blue';
+          if (w >= 5 && w <= 8) {
+            monthGroup = 2;
+            theme = 'teal';
+          } else if (w >= 9) {
+            monthGroup = 3;
+            theme = 'amber';
+          }
+
+          weeks.push({
+            id: `W${pad2(w)}`,
+            number: w,
+            label: `WEEK ${pad2(w)}`,
+            rangeLabel,
+            days,
+            monthGroup,
+            theme,
+          });
+        }
+        return weeks;
+      }
+
+      const WEEKS = generateWeeks();
+
+      // Default state structure
+      function getDefaultState() {
+        return {
+          completedWeeks: {}, // { W01: true, ... }
+          checkedDays: {},    // { '2026-12-15': true, ... }
+          priorities: {},     // { W01: 'text', ... }
+          goals: Array.from({ length: 6 }, () => ({ checked: false, text: '' })),
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            completedWeeks: parsed.completedWeeks || {},
+            checkedDays: parsed.checkedDays || {},
+            priorities: parsed.priorities || {},
+            goals:
+              Array.isArray(parsed.goals) && parsed.goals.length === 6
+                ? parsed.goals
+                : getDefaultState().goals,
+          };
+        } catch (err) {
+          console.error('Failed to load state from localStorage:', err);
+          return getDefaultState();
+        }
+      }
+
+      let toastTimer = null;
+      function saveState(showFeedback = false) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (showFeedback) {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+              toast.classList.add('opacity-0', 'translate-y-3');
+            }, 1400);
+          }
+        } catch (err) {
+          console.error('Failed to save state:', err);
+        }
+      }
+
+      // Theme helper classes
+      const THEME_CLASSES = {
+        blue: {
+          pillDone: 'bg-blue-500 text-white border-blue-400 shadow-sm',
+          pillTodo: 'bg-blue-950/60 text-blue-200 border-blue-500/40 hover:bg-blue-900/70',
+          btnDone: 'bg-blue-600 text-white border-blue-600 shadow-sm',
+          btnTodo: 'bg-white text-slate-600 border-slate-300 hover:border-blue-500 hover:text-blue-600',
+          cardDone: 'border-blue-400 bg-blue-50/40 ring-1 ring-blue-300/60',
+          cardTodo: 'border-slate-200 bg-white',
+          todayBg: 'bg-blue-600 text-white border-blue-600',
+        },
+        teal: {
+          pillDone: 'bg-teal-500 text-white border-teal-400 shadow-sm',
+          pillTodo: 'bg-teal-950/60 text-teal-200 border-teal-500/40 hover:bg-teal-900/70',
+          btnDone: 'bg-teal-600 text-white border-teal-600 shadow-sm',
+          btnTodo: 'bg-white text-slate-600 border-slate-300 hover:border-teal-500 hover:text-teal-600',
+          cardDone: 'border-teal-400 bg-teal-50/40 ring-1 ring-teal-300/60',
+          cardTodo: 'border-slate-200 bg-white',
+          todayBg: 'bg-teal-600 text-white border-teal-600',
+        },
+        amber: {
+          pillDone: 'bg-amber-500 text-white border-amber-400 shadow-sm',
+          pillTodo: 'bg-amber-950/50 text-amber-200 border-amber-500/40 hover:bg-amber-900/60',
+          btnDone: 'bg-amber-500 text-white border-amber-500 shadow-sm',
+          btnTodo: 'bg-white text-slate-600 border-slate-300 hover:border-amber-500 hover:text-amber-600',
+          cardDone: 'border-amber-400 bg-amber-50/40 ring-1 ring-amber-300/60',
+          cardTodo: 'border-slate-200 bg-white',
+          todayBg: 'bg-amber-500 text-white border-amber-500',
+        },
+      };
+
+      // Render top interactive W01–W13 strip
+      function renderProgressStrip() {
+        const m1 = document.getElementById('strip-m1');
+        const m2 = document.getElementById('strip-m2');
+        const m3 = document.getElementById('strip-m3');
+        m1.innerHTML = '';
+        m2.innerHTML = '';
+        m3.innerHTML = '';
+
+        WEEKS.forEach((week) => {
+          const isDone = !!state.completedWeeks[week.id];
+          const tc = THEME_CLASSES[week.theme];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `py-1.5 rounded-lg text-[11px] font-bold border transition-all cursor-pointer flex items-center justify-center gap-0.5 ${
+            isDone ? tc.pillDone : tc.pillTodo
+          }`;
+          btn.title = `Jump to ${week.label} (${week.rangeLabel})`;
+          btn.innerHTML = isDone
+            ? `<span>${week.id}</span>`
+            : `<span>${week.id}</span>`;
+
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(`card-${week.id}`);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.classList.remove('highlight-pulse');
+              void target.offsetWidth; // trigger reflow
+              target.classList.add('highlight-pulse');
+            }
+          });
+
+          if (week.monthGroup === 1) m1.appendChild(btn);
+          else if (week.monthGroup === 2) m2.appendChild(btn);
+          else m3.appendChild(btn);
+        });
+      }
+
+      // Update progress counters & bar
+      function updateOverallProgress() {
+        const completedWeeksCount = WEEKS.filter((w) => state.completedWeeks[w.id]).length;
+        const checkedDaysCount = Object.values(state.checkedDays).filter(Boolean).length;
+        const weekPct = Math.round((completedWeeksCount / 13) * 100);
+        const dayPct = Math.round((checkedDaysCount / 91) * 100);
+        const displayPct = Math.max(weekPct, dayPct);
+
+        document.getElementById('weekProgressText').textContent = `${completedWeeksCount} / 13 Weeks`;
+        document.getElementById('dayProgressText').textContent = `${checkedDaysCount} / 91 Days`;
+        document.getElementById('overallPercentage').textContent = `${weekPct}%`;
+        document.getElementById('overallProgressBar').style.width = `${weekPct > 0 ? weekPct : displayPct}%`;
+      }
+
+      // Render all 13 week cards
+      function renderWeekCards() {
+        const col1 = document.getElementById('col-m1');
+        const col2 = document.getElementById('col-m2');
+        const col3 = document.getElementById('col-m3');
+        col1.innerHTML = '';
+        col2.innerHTML = '';
+        col3.innerHTML = '';
+
+        WEEKS.forEach((week) => {
+          const isDone = !!state.completedWeeks[week.id];
+          const tc = THEME_CLASSES[week.theme];
+
+          const card = document.createElement('article');
+          card.id = `card-${week.id}`;
+          card.className = `week-card rounded-2xl border p-4 shadow-sm transition-all duration-200 ${
+            isDone ? tc.cardDone : tc.cardTodo
+          }`;
+
+          // Card Header
+          const header = document.createElement('div');
+          header.className = 'flex items-start justify-between gap-3 mb-3';
+          header.innerHTML = `
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">${week.label}</h3>
+                ${
+                  isDone
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white">Done</span>`
+                    : ''
+                }
+              </div>
+              <p class="text-xs font-medium text-slate-500 mt-0.5">${week.rangeLabel}</p>
+            </div>
+            <button
+              type="button"
+              class="week-check-btn flex flex-col items-center gap-0.5 shrink-0 cursor-pointer group"
+              aria-label="Mark ${week.label} as complete"
+              aria-pressed="${isDone}"
+            >
+              <span class="w-9 h-9 rounded-full border-2 flex items-center justify-center transition-all duration-200 group-active:scale-90 ${
+                isDone ? tc.btnDone : tc.btnTodo
+              }">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </span>
+              <span class="text-[9px] font-bold tracking-wider uppercase ${
+                isDone ? 'text-slate-900' : 'text-slate-400'
+              }">${isDone ? 'DONE' : 'CHECK'}</span>
+            </button>
+          `;
+
+          header.querySelector('.week-check-btn').addEventListener('click', () => {
+            const newState = !state.completedWeeks[week.id];
+            state.completedWeeks[week.id] = newState;
+            // Auto-check or uncheck all 7 days in the week for smooth UX
+            week.days.forEach((d) => {
+              state.checkedDays[d.iso] = newState;
+            });
+            saveState(true);
+            renderProgressStrip();
+            updateOverallProgress();
+            renderWeekCards();
+          });
+
+          card.appendChild(header);
+
+          // 7-Column Day Grid (Tue – Mon)
+          const dayGrid = document.createElement('div');
+          dayGrid.className = 'grid grid-cols-7 gap-1 mb-3.5';
+
+          week.days.forEach((day) => {
+            const isToday = day.iso === TODAY_ISO;
+            const isChecked = !!state.checkedDays[day.iso];
+
+            const cell = document.createElement('label');
+            cell.className = `flex flex-col items-center justify-between py-2 px-0.5 rounded-xl border cursor-pointer select-none transition-all ${
+              isToday
+                ? `${tc.todayBg} shadow-sm`
+                : 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80 text-slate-700'
+            }`;
+            cell.title = `${day.dayName}, ${day.monthShort} ${day.dayNum}, ${day.year}${isToday ? ' (Today)' : ''}`;
+
+            cell.innerHTML = `
+              <span class="text-[10px] font-semibold uppercase ${isToday ? 'text-white/90' : 'text-slate-400'}">${day.dayName}</span>
+              <span class="text-xs sm:text-sm font-extrabold my-0.5 ${isToday ? 'text-white' : 'text-slate-900'}">${day.dayNum}</span>
+              <input
+                type="checkbox"
+                class="day-checkbox mt-0.5"
+                ${isChecked ? 'checked' : ''}
+                data-iso="${day.iso}"
+              />
+            `;
+
+            const checkbox = cell.querySelector('input[type="checkbox"]');
+            checkbox.addEventListener('change', (e) => {
+              state.checkedDays[day.iso] = e.target.checked;
+              // If all 7 days are checked, automatically mark week complete
+              const allChecked = week.days.every((d) => !!state.checkedDays[d.iso]);
+              state.completedWeeks[week.id] = allChecked;
+              saveState(true);
+              renderProgressStrip();
+              updateOverallProgress();
+              if (allChecked || !e.target.checked) {
+                renderWeekCards();
+              }
+            });
+
+            dayGrid.appendChild(cell);
+          });
+
+          card.appendChild(dayGrid);
+
+          // Editable Weekly Priority Input
+          const priorityWrap = document.createElement('div');
+          priorityWrap.className = 'flex items-center gap-2 pt-2 border-t border-slate-100';
+          priorityWrap.innerHTML = `
+            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Weekly Priority:</span>
+            <input
+              type="text"
+              value="${(state.priorities[week.id] || '').replace(/"/g, '&quot;')}"
+              placeholder="Write your main focus..."
+              class="w-full text-xs font-medium text-slate-800 placeholder:text-slate-300 bg-transparent border-b border-dashed border-slate-300 focus:border-slate-700 focus:outline-none py-0.5 transition"
+            />
+          `;
+
+          const input = priorityWrap.querySelector('input');
+          input.addEventListener('input', (e) => {
+            state.priorities[week.id] = e.target.value;
+            saveState(false);
+          });
+          input.addEventListener('blur', () => saveState(true));
+
+          card.appendChild(priorityWrap);
+
+          if (week.monthGroup === 1) col1.appendChild(card);
+          else if (week.monthGroup === 2) col2.appendChild(card);
+          else col3.appendChild(card);
+        });
+      }
+
+      // Render 6 Quarterly Goals
+      function renderGoals() {
+        const container = document.getElementById('goalsList');
+        container.innerHTML = '';
+
+        const updateGoalsCount = () => {
+          const done = state.goals.filter((g) => g.checked).length;
+          document.getElementById('goalsCounter').textContent = `${done} / 6`;
+        };
+
+        state.goals.forEach((goal, idx) => {
+          const row = document.createElement('div');
+          row.className =
+            'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 focus-within:border-slate-400 transition';
+          row.innerHTML = `
+            <input
+              type="checkbox"
+              class="day-checkbox shrink-0"
+              ${goal.checked ? 'checked' : ''}
+              aria-label="Goal ${idx + 1}"
+            />
+            <input
+              type="text"
+              value="${(goal.text || '').replace(/"/g, '&quot;')}"
+              placeholder="Key goal or milestone #${idx + 1}..."
+              class="w-full bg-transparent text-xs sm:text-sm font-medium focus:outline-none ${
+                goal.checked ? 'line-through text-slate-400' : 'text-slate-800 placeholder:text-slate-400'
+              }"
+            />
+          `;
+
+          const cb = row.querySelector('input[type="checkbox"]');
+          const txt = row.querySelector('input[type="text"]');
+
+          cb.addEventListener('change', (e) => {
+            state.goals[idx].checked = e.target.checked;
+            txt.className = `w-full bg-transparent text-xs sm:text-sm font-medium focus:outline-none ${
+              e.target.checked ? 'line-through text-slate-400' : 'text-slate-800 placeholder:text-slate-400'
+            }`;
+            updateGoalsCount();
+            saveState(true);
+          });
+
+          txt.addEventListener('input', (e) => {
+            state.goals[idx].text = e.target.value;
+            saveState(false);
+          });
+          txt.addEventListener('blur', () => saveState(true));
+
+          container.appendChild(row);
+        });
+
+        updateGoalsCount();
+      }
+
+      // Render accurate mini calendars for Dec 2026 – Mar 2027
+      function renderMiniCalendars() {
+        const container = document.getElementById('miniCalendars');
+        container.innerHTML = '';
+
+        const months = [
+          { title: 'DEC 2026', year: 2026, month: 11 },
+          { title: 'JAN 2027', year: 2027, month: 0 },
+          { title: 'FEB 2027', year: 2027, month: 1 },
+          { title: 'MAR 2027', year: 2027, month: 2 },
+        ];
+
+        const rangeStart = '2026-12-15';
+        const rangeEnd = '2027-03-15';
+
+        months.forEach((m) => {
+          const box = document.createElement('div');
+          box.className = 'bg-slate-50 border border-slate-200/80 rounded-2xl p-3';
+
+          const firstDay = new Date(m.year, m.month, 1).getDay(); // 0=Sun
+          const daysInMonth = new Date(m.year, m.month + 1, 0).getDate();
+
+          let cellsHtml = '';
+          for (let i = 0; i < firstDay; i++) {
+            cellsHtml += `<div></div>`;
+          }
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const iso = `${m.year}-${pad2(m.month + 1)}-${pad2(d)}`;
+            const inRange = iso >= rangeStart && iso <= rangeEnd;
+            const isToday = iso === TODAY_ISO;
+
+            let cls = 'text-slate-400';
+            if (isToday) {
+              cls = 'bg-slate-900 text-white font-bold rounded-full shadow-sm';
+            } else if (inRange) {
+              cls = 'bg-blue-100/90 text-blue-900 font-semibold rounded';
+            }
+
+            cellsHtml += `<div class="h-5 flex items-center justify-center text-[10px] ${cls}">${d}</div>`;
+          }
+
+          box.innerHTML = `
+            <div class="text-[11px] font-extrabold tracking-wider text-slate-900 mb-2 text-center">${m.title}</div>
+            <div class="grid grid-cols-7 gap-0.5 text-center mb-1">
+              <span class="text-[9px] font-bold text-slate-400">S</span>
+              <span class="text-[9px] font-bold text-slate-400">M</span>
+              <span class="text-[9px] font-bold text-slate-400">T</span>
+              <span class="text-[9px] font-bold text-slate-400">W</span>
+              <span class="text-[9px] font-bold text-slate-400">T</span>
+              <span class="text-[9px] font-bold text-slate-400">F</span>
+              <span class="text-[9px] font-bold text-slate-400">S</span>
+            </div>
+            <div class="grid grid-cols-7 gap-0.5">${cellsHtml}</div>
+          `;
+          container.appendChild(box);
+        });
+      }
+
+      // Utility Event Listeners (Print & Reset Modal)
+      document.getElementById('printBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) {
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState(true);
+        renderProgressStrip();
+        updateOverallProgress();
+        renderWeekCards();
+        renderGoals();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+
+      // Initialize app
+      renderProgressStrip();
+      updateOverallProgress();
+      renderWeekCards();
+      renderGoals();
+      renderMiniCalendars();
+    })();
+  </script>
+</body>
+</html>
